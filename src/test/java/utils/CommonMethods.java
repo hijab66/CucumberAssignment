@@ -16,6 +16,7 @@ import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.util.Date;
 
+import static utils.PageInitializer.initializePageObjects;
 
 
 public class CommonMethods extends PageInitializer {

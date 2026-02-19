@@ -5,6 +5,8 @@ package utils;
 import Pages.AddEmployeePage;
 import Pages.DashboardPage;
 import Pages.LoginPage;
+import Pages.AddEmployeePage;
+
 
 
 public class PageInitializer {
@@ -22,7 +24,6 @@ public class PageInitializer {
         addEmployeePage = new AddEmployeePage();
         dashboardPage = new DashboardPage();
         loginPage = new LoginPage();
-
 
     }
 }
