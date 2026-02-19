@@ -7,7 +7,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import Pages.AddEmployeePage;
 import Pages.DashboardPage;
-import org.openqa.selenium.support.FindBy;
 import utils.CommonMethods;
 import utils.ConfigReader;
 
@@ -20,45 +19,36 @@ import static utils.PageInitializer.addEmployeePage;
 
 
 public class AddEmployeeSteps extends CommonMethods {
-
-
     @When("user enters valid admin username and password")
     public void user_enters_valid_admin_username_and_password() {
-        WebElement usernameField = driver.findElement(By.xpath("//*[@name='username']"));
-        WebElement passwordField = driver.findElement(By.xpath("//*[@name='password']"));
-
-        //   usernameField.sendKeys(ConfigReader.read("userName"));
-        //   passwordField.sendKeys(ConfigReader.read("password"));
-
-        sendText(ConfigReader.read("userName"),loginPage.usernameField);
+        sendText(ConfigReader.read("userName"), loginPage.usernameField);
         sendText(ConfigReader.read("password"), loginPage.passwordField);
     }
 
     @When("user clicks on login button")
     public void user_clicks_on_login_button() {
-//   WebElement loginButton = driver.findElement(By.xpath("//*[@type='submit']"));
-        //   loginButton.click();
         click(loginPage.loginButton);
     }
 
     @Then("user is able to login successfully")
     public void user_is_able_to_login_successfully() {
-        //using assertion to verify that the user is logged in successfully
-        //we can verify it by checking the presence of welcome message on the dashboard page
-
-        System.out.println("Test passed");
+        // Asserting that we are on the dashboard
+        Assert.assertTrue(dashboardPage.welcomeScreenLoc.isDisplayed());
+        System.out.println("Test passed: User is logged in successfully");
     }
 
     @When("user clicks on PIM option")
     public void user_clicks_on_pim_option() {
+       // WebElement pimOption = driver.findElement(By.xpath("//b[text()='PIM']"));
+        //click(pimOption);
 
         click(AddEmployeePage.addEmployeePage.pimOption);
     }
 
     @When("user clicks on add employee option")
     public void user_clicks_on_add_employee_option() {
-        WebElement addEmpOption=driver.findElement(By.xpath( "(//*[text()='Add Employee'])[1]"));
-        addEmpOption.click();
+        //WebElement addEmpOption=driver.findElement(By.xpath( "(//*[text()='Add Employee'])[1]"));
+        click(dashboardPage.addEmpOption);
     }
     @When("user enters firstname and lastname")
     public void user_enters_firstname_and_lastname() {
@@ -78,8 +68,6 @@ public class AddEmployeeSteps extends CommonMethods {
     @When("user clicks on save button")
     public void user_clicks_on_save_button() {
         click(addEmployeePage.saveButton);
-
-
     }
 
     @Then("user is able to see employee added successfully")

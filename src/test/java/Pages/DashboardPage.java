@@ -9,17 +9,17 @@ import static utils.CommonMethods.driver;
 
 
 public class DashboardPage  {
-    @FindBy(xpath = "(//*[text()='PIM'])[1]")
+    @FindBy(xpath = "//span[text()='PIM']")
     public WebElement pimOption;
 
     @FindBy(xpath = "//*[text()='Employee List']")
     public WebElement empListOption;
 
-    @FindBy(xpath = "(//*[text()='Add Employee'])[1]")
+    @FindBy(xpath = "//a[text()='Add Employee']")
     public WebElement addEmpOption;
 
     @FindBy(xpath="//*[@class='oxd-userdropdown-tab']")
-    public  WebElement welcomeScreenLoc;
+    public static WebElement welcomeScreenLoc;
 
     public DashboardPage(){
         PageFactory.initElements(driver, this);
